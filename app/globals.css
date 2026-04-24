@@ -1,0 +1,114 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Light Mode – Tuzos Brand ──────────────────────────────── */
+:root {
+  --background: #ffffff;
+  --foreground: #0a0f2c;
+  --card: #f5faff;
+  --card-foreground: #0a0f2c;
+  --popover: #ffffff;
+  --popover-foreground: #0a0f2c;
+  --primary: #050c9c;
+  --primary-foreground: #ffffff;
+  --secondary: #dff1ff;
+  --secondary-foreground: #050c9c;
+  --muted: #eef6ff;
+  --muted-foreground: #3572ef;
+  --accent: #3572ef;
+  --accent-foreground: #ffffff;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #ffffff;
+  --border: #c8e4f8;
+  --input: #d8edfc;
+  --ring: #3572ef;
+  --radius: 0.75rem;
+
+  /* Brand palette tokens */
+  --brand-deep: #050c9c;
+  --brand-blue: #3572ef;
+  --brand-sky: #3abef9;
+  --brand-light: #a7e6ff;
+  --brand-white: #ffffff;
+}
+
+/* ─── Dark Mode ─────────────────────────────────────────────── */
+.dark {
+  --background: #0a2647;
+  --foreground: #e8f4fd;
+  --card: #144272;
+  --card-foreground: #e8f4fd;
+  --popover: #144272;
+  --popover-foreground: #e8f4fd;
+  --primary: #3abef9;
+  --primary-foreground: #0a2647;
+  --secondary: #205295;
+  --secondary-foreground: #e8f4fd;
+  --muted: #144272;
+  --muted-foreground: #a7e6ff;
+  --accent: #2c74b3;
+  --accent-foreground: #e8f4fd;
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: #205295;
+  --input: #205295;
+  --ring: #3abef9;
+
+  --brand-deep: #0a2647;
+  --brand-blue: #2c74b3;
+  --brand-sky: #3abef9;
+  --brand-light: #a7e6ff;
+  --brand-white: #e8f4fd;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', sans-serif;
+  --font-heading: var(--font-montserrat), 'Montserrat', sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Expose brand palette as Tailwind utilities */
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-sky: var(--brand-sky);
+  --color-brand-light: var(--brand-light);
+  --color-brand-white: var(--brand-white);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    scroll-behavior: smooth;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
